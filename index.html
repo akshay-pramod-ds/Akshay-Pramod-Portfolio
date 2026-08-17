@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akshay Pramod — Data Science Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F7F9;
+    --bg-2:#EEF1F5;
+    --surface:#FFFFFF;
+    --surface-2:#F3F5F8;
+    --text:#1B2431;
+    --muted:#5B6577;
+    --muted-2:#8992A3;
+    --accent:#1F4E8C;
+    --accent-rgb:31,78,140;
+    --accent-soft:rgba(31,78,140,0.08);
+    --accent2:#0E7C74;
+    --accent2-rgb:14,124,116;
+    --accent2-soft:rgba(14,124,116,0.08);
+    --line:#DDE2E9;
+    --line-soft:#E7EAEF;
+    --radius:12px;
+    --term-bg:#111A2C;
+    --term-surface:#0E1626;
+    --term-line:#243149;
+    --term-text:#E9EEF6;
+    --term-muted:#8C9BB5;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(ellipse 900px 500px at 12% -10%, rgba(var(--accent-rgb),0.05), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 10%, rgba(var(--accent2-rgb),0.05), transparent 55%),
+      var(--bg);
+    background-attachment:fixed;
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+  }
+  body::before{
+    content:'';
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:radial-gradient(rgba(27,36,49,0.05) 1px, transparent 1px);
+    background-size:26px 26px;
+    mask-image:radial-gradient(ellipse 1200px 800px at 50% 0%, black, transparent 70%);
+  }
+  ::selection{background:var(--accent-soft);color:var(--accent);}
+  a{color:inherit;text-decoration:none;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .display{font-family:'Space Grotesk',sans-serif;}
+
+  .wrap{max-width:1000px;margin:0 auto;padding:0 28px;position:relative;z-index:1;}
+
+  /* reveal-on-scroll */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,247,249,0.86);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 28px;max-width:1000px;margin:0 auto;
+  }
+  .logo{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--text);display:flex;align-items:center;gap:8px;}
+  .logo .led{width:6px;height:6px;border-radius:50%;background:var(--accent2);box-shadow:0 0 8px var(--accent2);}
+  .logo span{color:var(--accent);}
+  nav ul{display:flex;gap:30px;list-style:none;}
+  nav a{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;color:var(--muted);
+    letter-spacing:0.02em;
+    transition:color .15s ease;
+  }
+  nav a:hover, nav a:focus-visible{color:var(--accent2);}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:80px 0 70px;border-bottom:1px solid var(--line-soft);}
+  .hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:40px;align-items:start;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted-2);
+    letter-spacing:0.08em;text-transform:uppercase;margin-bottom:18px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .eyebrow .pulse{width:7px;height:7px;border-radius:50%;background:var(--accent2);position:relative;}
+  .eyebrow .pulse::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--accent2);animation:pulse 2s ease-out infinite;}
+  @keyframes pulse{0%{transform:scale(0.6);opacity:1;}100%{transform:scale(2.2);opacity:0;}}
+
+  .hero-title{font-family:'Space Grotesk',sans-serif;font-size:44px;font-weight:700;letter-spacing:-0.02em;line-height:1.12;margin-bottom:18px;}
+  .hero-title .grad{background:linear-gradient(100deg, var(--accent), var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero-sub{color:var(--muted);font-size:16px;max-width:520px;margin-bottom:30px;}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px;}
+  .btn{
+    font-family:'JetBrains Mono',monospace;font-size:13px;
+    padding:12px 20px;border-radius:8px;border:1px solid var(--line);
+    display:inline-flex;align-items:center;gap:8px;transition:all .18s ease;
+  }
+  .btn-primary{background:var(--accent);color:#FFFFFF;border-color:var(--accent);font-weight:600;}
+  .btn-primary:hover{background:#163C6E;transform:translateY(-1px);box-shadow:0 8px 20px -8px rgba(var(--accent-rgb),0.45);}
+  .btn-ghost{color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent2);color:var(--accent2);transform:translateY(-1px);}
+
+  .terminal{
+    background:var(--term-bg);border:1px solid var(--term-line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:0 24px 50px -26px rgba(20,30,50,0.35);
+  }
+  .terminal-bar{display:flex;align-items:center;gap:7px;padding:11px 16px;border-bottom:1px solid var(--term-line);background:var(--term-surface);}
+  .terminal .dot{width:9px;height:9px;border-radius:50%;background:var(--term-line);}
+  .terminal-bar span.mono{margin-left:8px;color:var(--term-muted);font-size:12px;}
+  .terminal-body{padding:20px 20px 22px;font-family:'JetBrains Mono',monospace;font-size:13.5px;}
+  .query-line{color:var(--term-muted);}
+  .query-line .kw{color:var(--accent2);}
+  .query-line .str{color:#F2B84B;}
+  #typed{color:var(--term-text);}
+  .cursor{display:inline-block;width:7px;height:14px;background:#F2B84B;vertical-align:-2px;animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .result-table{margin-top:16px;border-top:1px dashed var(--term-line);padding-top:14px;opacity:0;transform:translateY(6px);transition:opacity .5s ease, transform .5s ease;}
+  .result-table.show{opacity:1;transform:translateY(0);}
+  .result-row{display:grid;grid-template-columns:96px 1fr;gap:6px 14px;padding:4px 0;font-size:12.5px;}
+  .result-row .k{color:var(--term-muted);}
+  .result-row .v{color:var(--term-text);}
+  .result-row .v.accent{color:#F2B84B;}
+  .result-row .v.accent2{color:var(--accent2);}
+
+  /* ---------- BADGE CARD ---------- */
+  .badge-card{
+    background:linear-gradient(165deg, var(--surface) 0%, var(--surface-2) 100%);
+    border:1px solid var(--line);border-radius:16px;
+    padding:22px;position:relative;overflow:hidden;
+    box-shadow:0 24px 50px -30px rgba(20,30,50,0.22);
+  }
+  .badge-card::before{
+    content:'';position:absolute;top:-40%;right:-40%;width:220px;height:220px;
+    background:radial-gradient(circle, rgba(var(--accent2-rgb),0.10), transparent 70%);
+    pointer-events:none;
+  }
+  .badge-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+  .badge-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;color:var(--muted-2);text-transform:uppercase;}
+  .badge-status{display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent2);}
+  .badge-status .led{width:6px;height:6px;border-radius:50%;background:var(--accent2);box-shadow:0 0 6px var(--accent2);}
+
+  .badge-photo-wrap{
+    width:118px;height:118px;border-radius:50%;margin:0 auto 16px;
+    padding:4px;background:conic-gradient(from 180deg, var(--accent), var(--accent2), var(--accent));
+    position:relative;
+  }
+  .badge-photo{
+    width:100%;height:100%;border-radius:50%;overflow:hidden;
+    background:var(--bg-2);display:flex;align-items:center;justify-content:center;
+    border:3px solid var(--bg);
+  }
+  .badge-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+  .badge-photo .initials{font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;color:var(--muted-2);}
+
+  .badge-name{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;text-align:center;}
+  .badge-role{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--accent);text-align:center;margin-top:4px;letter-spacing:0.03em;}
+
+  .badge-divider{height:1px;background:var(--line);margin:18px 0;border:none;
+    background-image:repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 11px);}
+
+  .badge-fields{display:flex;flex-direction:column;gap:9px;}
+  .badge-field{display:flex;justify-content:space-between;font-size:11.5px;}
+  .badge-field .k{font-family:'JetBrains Mono',monospace;color:var(--muted-2);}
+  .badge-field .v{font-family:'JetBrains Mono',monospace;color:var(--text);}
+
+  .barcode{display:flex;gap:2px;align-items:flex-end;height:26px;margin-top:18px;}
+  .barcode span{display:block;width:2px;background:var(--muted-2);opacity:0.55;}
+
+  /* ---------- SECTION SCAFFOLDING ---------- */
+  section{padding:66px 0;border-bottom:1px solid var(--line-soft);}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:36px;}
+  .sec-tag{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted-2);}
+  .sec-title{font-family:'Space Grotesk',sans-serif;font-size:27px;font-weight:600;letter-spacing:-0.01em;}
+  .sec-rule{flex:1;height:1px;background:var(--line);}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:44px;}
+  .about-text p{color:var(--muted);margin-bottom:14px;font-size:15.5px;}
+  .about-text strong{color:var(--text);font-weight:600;}
+  .field-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+  .field-row{display:grid;grid-template-columns:110px 1fr;padding:12px 16px;font-size:13px;}
+  .field-row:not(:last-child){border-bottom:1px solid var(--line-soft);}
+  .field-row:nth-child(odd){background:var(--surface);}
+  .field-row .k{font-family:'JetBrains Mono',monospace;color:var(--muted-2);}
+  .field-row .v{color:var(--text);}
+
+  /* ---------- SKILLS ---------- */
+  .skills-table{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+  .skill-group{border-bottom:1px solid var(--line-soft);}
+  .skill-group:last-child{border-bottom:none;}
+  .skill-group-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--surface);}
+  .skill-group-head .name{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--accent2);letter-spacing:0.04em;text-transform:uppercase;}
+  .skill-group-head .count{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted-2);}
+  .skill-tags{padding:16px 18px 20px;display:flex;flex-wrap:wrap;gap:9px;}
+  .skill-tag{font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;color:var(--muted);background:var(--surface-2);transition:all .15s ease;}
+  .skill-tag:hover{border-color:var(--accent2);color:var(--accent2);}
+  .skill-tag.learning{border-style:dashed;color:var(--accent);border-color:rgba(242,184,75,0.4);}
+
+  /* ---------- PROJECTS ---------- */
+  .project{border:1px solid var(--line);border-radius:var(--radius);margin-bottom:18px;overflow:hidden;background:var(--surface);position:relative;transition:transform .2s ease, box-shadow .2s ease;}
+  .project:hover{transform:translateY(-3px);box-shadow:0 16px 34px -22px rgba(20,30,50,0.22);}
+  .project::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg, var(--accent), var(--accent2));opacity:0.7;}
+  .project-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 22px;border-bottom:1px solid var(--line-soft);}
+  .project-num{font-family:'JetBrains Mono',monospace;color:var(--muted-2);font-size:12px;margin-bottom:6px;display:block;}
+  .project-title{font-family:'Space Grotesk',sans-serif;font-size:18.5px;font-weight:600;}
+  .project-desc{color:var(--muted);font-size:14.5px;margin-top:8px;max-width:560px;}
+  .project-links{display:flex;gap:10px;flex-shrink:0;}
+  .icon-link{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:7px 11px;white-space:nowrap;transition:all .15s ease;}
+  .icon-link:hover{color:var(--accent2);border-color:var(--accent2);}
+  .project-meta{display:grid;grid-template-columns:repeat(3,1fr);}
+  .meta-cell{padding:14px 22px;font-size:13px;}
+  .meta-cell:not(:last-child){border-right:1px solid var(--line-soft);}
+  .meta-cell .k{font-family:'JetBrains Mono',monospace;color:var(--muted-2);font-size:10.5px;text-transform:uppercase;letter-spacing:0.06em;display:block;margin-bottom:5px;}
+  .meta-cell .v{color:var(--text);}
+  .status-badge{font-family:'JetBrains Mono',monospace;font-size:10.5px;padding:3px 9px;border-radius:99px;text-transform:uppercase;letter-spacing:0.04em;}
+  .status-progress{background:var(--accent-soft);color:var(--accent);}
+  .project-note{margin-top:6px;padding:14px 22px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted-2);font-family:'JetBrains Mono',monospace;background:var(--surface-2);}
+
+  /* ---------- EDUCATION / CERTS ---------- */
+  .timeline{border-left:2px solid var(--line);padding-left:24px;display:flex;flex-direction:column;gap:28px;margin-left:6px;}
+  .timeline-item{position:relative;}
+  .timeline-item::before{content:'';position:absolute;left:-30px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--accent2);border:2px solid var(--bg);box-shadow:0 0 0 3px rgba(79,209,197,0.15);}
+  .timeline-item .when{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted-2);margin-bottom:4px;}
+  .timeline-item .what{font-family:'Space Grotesk',sans-serif;font-size:16.5px;font-weight:600;}
+  .timeline-item .where{color:var(--muted);font-size:14px;margin-top:2px;}
+
+  .cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:32px;}
+  .cert-card{border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;background:var(--surface);transition:border-color .15s ease;}
+  .cert-card:hover{border-color:var(--accent2);}
+  .cert-card .name{font-size:14.5px;font-weight:600;color:var(--text);}
+  .cert-card .issuer{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted-2);margin-top:4px;}
+
+  /* ---------- CONTACT ---------- */
+  .contact{border-bottom:none;padding-bottom:90px;}
+  .contact-box{border:1px solid var(--line);border-radius:16px;padding:44px 40px;background:linear-gradient(160deg, var(--surface), var(--surface-2));display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;position:relative;overflow:hidden;}
+  .contact-box::after{content:'';position:absolute;bottom:-60%;left:-10%;width:280px;height:280px;background:radial-gradient(circle, rgba(var(--accent-rgb),0.12), transparent 70%);pointer-events:none;}
+  .contact-box h3{font-family:'Space Grotesk',sans-serif;font-size:23px;font-weight:600;margin-bottom:8px;}
+  .contact-box p{color:var(--muted);font-size:14.5px;max-width:420px;}
+  .contact-links{display:flex;gap:10px;flex-wrap:wrap;}
+
+  footer{padding:26px 0;text-align:center;position:relative;z-index:1;}
+  footer p{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted-2);}
+
+  @media (max-width:760px){
+    nav ul{display:none;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-title{font-size:32px;}
+    .about-grid{grid-template-columns:1fr;}
+    .project-meta{grid-template-columns:1fr;}
+    .meta-cell:not(:last-child){border-right:none;border-bottom:1px solid var(--line-soft);}
+    .cert-grid{grid-template-columns:1fr;}
+    .contact-box{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="logo"><span class="led"></span>akshay<span>.</span>pramod<span>()</span></div>
+    <nav>
+      <ul>
+        <li><a href="#about">about</a></li>
+        <li><a href="#skills">skills</a></li>
+        <li><a href="#projects">projects</a></li>
+        <li><a href="#education">education</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="pulse"></span>data science · mca · open to opportunities</div>
+        <h1 class="hero-title">Turning raw data<br>into <span class="grad">decisions</span>.</h1>
+        <p class="hero-sub">I'm an MCA student specialising in Data Science. No job title yet — but a growing set of end-to-end projects, and the habit of digging until a dataset tells its real story.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#projects">View Projects</a>
+          <a class="btn btn-ghost" href="mailto:akshaypramod956@gmail.com">Email Me</a>
+          <a class="btn btn-ghost" href="https://github.com/akshay-pramod-ds" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+
+        <div class="terminal">
+          <div class="terminal-bar">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            <span class="mono">query.sql</span>
+          </div>
+          <div class="terminal-body">
+            <div class="query-line">
+              <span class="kw">SELECT</span> * <span class="kw">FROM</span> candidates
+              <span class="kw">WHERE</span> role <span class="kw">=</span> <span class="str">'data_scientist'</span>;
+            </div>
+            <div id="typed-line" style="margin-top:9px;"><span id="typed"></span><span class="cursor"></span></div>
+            <div class="result-table" id="resultTable">
+              <div class="result-row"><span class="k">status</span><span class="v accent2">actively building &amp; job-hunting</span></div>
+              <div class="result-row"><span class="k">stack</span><span class="v">Python · SQL · Pandas · scikit-learn · Power BI</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BADGE / CREDENTIAL CARD -->
+      <div class="badge-card reveal">
+        <div class="badge-top">
+          <span class="badge-label">Access ID · DS-2026</span>
+          <span class="badge-status"><span class="led"></span>Available</span>
+        </div>
+        <div class="badge-photo-wrap">
+          <div class="badge-photo">
+            <!-- Replace this img src with your photo, e.g. src="photo.jpg" -->
+            <div class="initials">AP</div>
+          </div>
+        </div>
+        <div class="badge-name">Akshay Pramod</div>
+        <div class="badge-role">DATA SCIENCE · MCA CANDIDATE</div>
+        <hr class="badge-divider">
+        <div class="badge-fields">
+          <div class="badge-field"><span class="k">Location</span><span class="v">Bengaluru, IN</span></div>
+          <div class="badge-field"><span class="k">Experience</span><span class="v">0 yrs · project-based</span></div>
+          <div class="badge-field"><span class="k">Seeking</span><span class="v">Internship / Entry-level</span></div>
+          <div class="badge-field"><span class="k">Clearance</span><span class="v">Python · SQL · ML</span></div>
+        </div>
+        <div class="barcode" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head reveal">
+      <span class="sec-tag mono">01</span>
+      <h2 class="sec-title">About</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p>I'm currently pursuing my <strong>Master of Computer Applications (MCA)</strong> with a focus on <strong>Data Science</strong>, based in Bengaluru. My interest is simple: every dataset has a story, and I like being the one who digs it out — cleaning the mess, finding the pattern, and explaining it in a way a non-technical person would actually trust.</p>
+        <p>I don't have industry work experience yet, and I'm upfront about that. What I bring instead is consistent, hands-on practice: end-to-end projects covering data cleaning, exploratory analysis, machine learning, and dashboarding — plus the discipline to keep learning the parts of the stack I haven't touched yet.</p>
+        <p>I'm actively looking for <strong>internships and entry-level roles</strong> in Data Analytics, Data Science, or Machine Learning where I can learn from a real team while contributing from day one.</p>
+      </div>
+      <div class="field-list mono">
+        <div class="field-row"><span class="k">degree</span><span class="v">MCA (Data Science)</span></div>
+        <div class="field-row"><span class="k">based_in</span><span class="v">Bengaluru, IN</span></div>
+        <div class="field-row"><span class="k">experience</span><span class="v">0 yrs (project-based)</span></div>
+        <div class="field-row"><span class="k">seeking</span><span class="v">Internship / Entry-level</span></div>
+        <div class="field-row"><span class="k">focus</span><span class="v">Analytics · ML · BI</span></div>
+        <div class="field-row"><span class="k">availability</span><span class="v">Immediate</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head reveal">
+      <span class="sec-tag mono">02</span>
+      <h2 class="sec-title">Skills</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="skills-table reveal">
+      <div class="skill-group">
+        <div class="skill-group-head"><span class="name">Languages</span><span class="count mono">3</span></div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">R</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-head"><span class="name">Data &amp; ML Libraries</span><span class="count mono">6</span></div>
+        <div class="skill-tags">
+          <span class="skill-tag">Pandas</span>
+          <span class="skill-tag">NumPy</span>
+          <span class="skill-tag">scikit-learn</span>
+          <span class="skill-tag">Matplotlib</span>
+          <span class="skill-tag">Plotly</span>
+          <span class="skill-tag learning">MLflow — learning</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-head"><span class="name">Databases</span><span class="count mono">3</span></div>
+        <div class="skill-tags">
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">SQLite</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-head"><span class="name">BI &amp; Visualization</span><span class="count mono">3</span></div>
+        <div class="skill-tags">
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">Excel</span>
+          <span class="skill-tag">Plotly</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-head"><span class="name">Tools &amp; Platforms</span><span class="count mono">5</span></div>
+        <div class="skill-tags">
+          <span class="skill-tag">Git / GitHub</span>
+          <span class="skill-tag">Jupyter</span>
+          <span class="skill-tag">Anaconda</span>
+          <span class="skill-tag learning">Docker — learning</span>
+          <span class="skill-tag learning">Cloud (AWS/Azure) — learning</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-head reveal">
+      <span class="sec-tag mono">03</span>
+      <h2 class="sec-title">Projects</h2>
+      <div class="sec-rule"></div>
+    </div>
+
+    <div class="project reveal">
+      <div class="project-head">
+        <div>
+          <span class="project-num">PRJ_01</span>
+          <div class="project-title">Customer Churn Prediction</div>
+          <p class="project-desc">Built a classification model to flag customers likely to cancel a subscription, using a telecom-style dataset, so a retention team could prioritise outreach.</p>
+        </div>
+        <div class="project-links">
+          <a class="icon-link" href="https://github.com/akshay-pramod-ds" target="_blank" rel="noopener">Code ↗</a>
+        </div>
+      </div>
+      <div class="project-meta">
+        <div class="meta-cell"><span class="k">Techniques</span><span class="v">Logistic Regression, Random Forest, SMOTE for class imbalance</span></div>
+        <div class="meta-cell"><span class="k">Tools</span><span class="v">Python, Pandas, scikit-learn, Matplotlib</span></div>
+        <div class="meta-cell"><span class="k">Outcome</span><span class="v">Recall-optimised model to catch more true churners; feature importance identified top 5 churn drivers</span></div>
+      </div>
+      <div class="project-note">status: <span class="status-badge status-progress">in progress</span> — replace with your actual accuracy/recall numbers once finalised.</div>
+    </div>
+
+    <div class="project reveal">
+      <div class="project-head">
+        <div>
+          <span class="project-num">PRJ_02</span>
+          <div class="project-title">Retail Sales EDA &amp; Power BI Dashboard</div>
+          <p class="project-desc">Cleaned and analysed a multi-year retail sales dataset, then built an interactive Power BI dashboard for revenue, region, and category trends.</p>
+        </div>
+        <div class="project-links">
+          <a class="icon-link" href="https://github.com/akshay-pramod-ds" target="_blank" rel="noopener">Code ↗</a>
+        </div>
+      </div>
+      <div class="project-meta">
+        <div class="meta-cell"><span class="k">Techniques</span><span class="v">Data cleaning, outlier handling, cohort &amp; trend analysis</span></div>
+        <div class="meta-cell"><span class="k">Tools</span><span class="v">Python, Pandas, Power BI, Excel</span></div>
+        <div class="meta-cell"><span class="k">Outcome</span><span class="v">Interactive dashboard surfacing top-performing regions and seasonal demand spikes</span></div>
+      </div>
+      <div class="project-note">status: <span class="status-badge status-progress">in progress</span> — swap in your dataset source and a screenshot/GIF of the dashboard.</div>
+    </div>
+
+    <div class="project reveal">
+      <div class="project-head">
+        <div>
+          <span class="project-num">PRJ_03</span>
+          <div class="project-title">Sentiment Analysis on Product Reviews</div>
+          <p class="project-desc">NLP pipeline that classifies customer reviews as positive, negative, or neutral, to summarise product sentiment at scale.</p>
+        </div>
+        <div class="project-links">
+          <a class="icon-link" href="https://github.com/akshay-pramod-ds" target="_blank" rel="noopener">Code ↗</a>
+        </div>
+      </div>
+      <div class="project-meta">
+        <div class="meta-cell"><span class="k">Techniques</span><span class="v">Text preprocessing, TF-IDF, Naive Bayes / Logistic Regression</span></div>
+        <div class="meta-cell"><span class="k">Tools</span><span class="v">Python, NLTK/spaCy, scikit-learn</span></div>
+        <div class="meta-cell"><span class="k">Outcome</span><span class="v">Sentiment breakdown that turns hundreds of reviews into a single actionable summary</span></div>
+      </div>
+      <div class="project-note">status: <span class="status-badge status-progress">in progress</span> — great candidate for your next build if not started yet.</div>
+    </div>
+
+    <div class="project reveal">
+      <div class="project-head">
+        <div>
+          <span class="project-num">PRJ_04</span>
+          <div class="project-title">House Price Prediction</div>
+          <p class="project-desc">Regression model estimating property prices from location, size, and amenity features — a classic, interview-friendly ML project.</p>
+        </div>
+        <div class="project-links">
+          <a class="icon-link" href="https://github.com/akshay-pramod-ds" target="_blank" rel="noopener">Code ↗</a>
+        </div>
+      </div>
+      <div class="project-meta">
+        <div class="meta-cell"><span class="k">Techniques</span><span class="v">Feature engineering, Linear/Ridge Regression, cross-validation</span></div>
+        <div class="meta-cell"><span class="k">Tools</span><span class="v">Python, Pandas, NumPy, scikit-learn</span></div>
+        <div class="meta-cell"><span class="k">Outcome</span><span class="v">Price estimator with reported RMSE/R² — add your real metrics here</span></div>
+      </div>
+      <div class="project-note">status: <span class="status-badge status-progress">in progress</span> — swap for a real dataset (e.g. Bengaluru housing data) for local relevance.</div>
+    </div>
+
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="sec-head reveal">
+      <span class="sec-tag mono">04</span>
+      <h2 class="sec-title">Education</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="when mono">2024 — 2026 (expected)</div>
+        <div class="what">Master of Computer Applications (MCA) — Data Science</div>
+        <div class="where">Your College / University Name, Bengaluru</div>
+      </div>
+      <div class="timeline-item">
+        <div class="when mono">2021 — 2024</div>
+        <div class="what">Bachelor's Degree (BCA / relevant field)</div>
+        <div class="where">Your College Name</div>
+      </div>
+    </div>
+
+    <div class="cert-grid reveal">
+      <div class="cert-card">
+        <div class="name">Add your certification</div>
+        <div class="issuer mono">e.g. Google Data Analytics — Coursera</div>
+      </div>
+      <div class="cert-card">
+        <div class="name">Add your certification</div>
+        <div class="issuer mono">e.g. SQL for Data Science — Coursera/Udemy</div>
+      </div>
+      <div class="cert-card">
+        <div class="name">Add your certification</div>
+        <div class="issuer mono">e.g. Power BI / Excel — Microsoft/LinkedIn</div>
+      </div>
+      <div class="cert-card">
+        <div class="name">Add your certification</div>
+        <div class="issuer mono">e.g. Machine Learning — Andrew Ng, Coursera</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="sec-head reveal">
+      <span class="sec-tag mono">05</span>
+      <h2 class="sec-title">Contact</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="contact-box reveal">
+      <div>
+        <h3>Let's talk data.</h3>
+        <p>Open to internships and entry-level roles in Data Analytics, Data Science, and Machine Learning. I reply fast.</p>
+      </div>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:akshaypramod956@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="https://github.com/akshay-pramod-ds" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="#" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>// built by Akshay Pramod · updated 2026</p>
+</footer>
+
+<script>
+  const text = "-- 1 row returned in 0.004s";
+  const el = document.getElementById('typed');
+  let i = 0;
+  function type(){
+    if(i < text.length){
+      el.textContent += text.charAt(i);
+      i++;
+      setTimeout(type, 28);
+    } else {
+      document.getElementById('resultTable').classList.add('show');
+    }
+  }
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(type, 500);
+
+    // generate barcode bars
+    document.querySelectorAll('.barcode').forEach(bc=>{
+      for(let n=0;n<38;n++){
+        const bar=document.createElement('span');
+        const h = 8 + Math.random()*18;
+        bar.style.height = h+'px';
+        bar.style.opacity = 0.3 + Math.random()*0.5;
+        bc.appendChild(bar);
+      }
+    });
+
+    // scroll reveal
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }
+      });
+    }, {threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  });
+</script>
+
+</body>
+</html>
